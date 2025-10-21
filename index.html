@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cash Book 002 -1</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0b5cff">
+  <style>
+    :root{--bg:#f6f8fa;--card:#ffffff;--muted:#6b7280;--accent:#0b5cff;--green:#059669;--red:#e11d48}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);color:#0f172a}
+    .wrap{max-width:980px;margin:18px auto;padding:18px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    h1{font-size:18px;margin:0}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(12,20,40,0.06);margin-top:12px}
+    .muted{color:var(--muted);font-size:13px}
+    .balance{font-size:28px;margin:6px 0}
+    .positive{color:var(--green)}.negative{color:var(--red)}
+    .row{display:flex;gap:12px;align-items:center}
+    .col{flex:1}
+    button{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:white;cursor:pointer}
+    .btn-ghost{background:transparent;border:1px solid rgba(11,92,255,0.12);color:var(--accent)}
+    .btn-green{background:var(--green)}.btn-red{background:var(--red)}
+    input,select{padding:10px;border-radius:8px;border:1px solid #e6e9ef;width:100%;box-sizing:border-box}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:8px;border-bottom:1px solid #eef2f7;text-align:left;font-size:13px}
+    .right{text-align:right}
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+    .top-actions{display:flex;gap:8px;align-items:center}
+    @media(max-width:720px){.row{flex-direction:column}.top-actions{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Cash Book 002 -1</h1>
+        <div class="muted">Simple & modern — remembers data offline</div>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="btn-ghost" style="display:none">Install App</button>
+        <button id="exportJson" class="btn-ghost">Export JSON</button>
+        <button id="clearAll" class="btn-ghost">Clear</button>
+      </div>
+    </header>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div>
+          <div class="muted">Current Balance</div>
+          <div id="balanceVal" class="balance">₹0.00</div>
+          <div id="summaryLine" class="muted"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+          <div style="display:flex;gap:8px">
+            <button id="cashIn" class="btn-green">Cash In</button>
+            <button id="cashOut" class="btn-red">Cash Out</button>
+          </div>
+          <div class="muted small">Quick add: Tap a button then enter amount & category</div>
+        </div>
+      </div>
+    </div>
+    <div id="entryCard" class="card" style="display:none">
+      <div class="row">
+        <div class="col">
+          <label class="muted">Amount</label>
+          <input id="amount" type="number" step="0.01" placeholder="0.00" />
+        </div>
+        <div class="col">
+          <label class="muted">Category</label>
+          <input id="category" placeholder="e.g., Groceries, Salary" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="col">
+          <label class="muted">Description</label>
+          <input id="description" placeholder="Optional note" />
+        </div>
+        <div style="width:160px">
+          <label class="muted">Date</label>
+          <input id="txDate" type="date" />
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+        <button id="saveBtn">Save</button>
+        <button id="cancelBtn" class="btn-ghost">Cancel</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;gap:8px;align-items:center">
+          <label class="muted">Filter</label>
+          <select id="filterType"><option value="all">All</option><option value="income">Income</option><option value="expense">Expense</option></select>
+          <input id="filterCategory" placeholder="Category" />
+          <input id="filterFrom" type="date" />
+          <input id="filterTo" type="date" />
+          <button id="applyFilter" class="btn-ghost">Apply</button>
+          <button id="resetFilter" class="btn-ghost">Reset</button>
+        </div>
+      </div>
+      <table id="txTable">
+        <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th class="right">Amount</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <footer>Tip: Export JSON to backup. App stores data locally on this device.</footer>
+  </div>
+<script>
+// (The full script is the same as in your index.html above)
+</script>
+</body>
+</html>
